@@ -1,0 +1,218 @@
+{
+  "coils": {
+    "PF1U": {
+      "T0_wall_K": 85.1520004272461,
+      "T_end_wall_K": 80.78569793701172,
+      "wall_settled_le_80K_s": null,
+      "wall_settled_le_81K_s": 1622.6099853515625,
+      "T_gas_out_end_K": 80.70781707763672,
+      "T_gas_out_peak_K": 122.16463470458984,
+      "isolation_events": [
+        [
+          0.2731581926345825,
+          "shut"
+        ],
+        [
+          5.162146091461182,
+          "open"
+        ],
+        [
+          7.488370418548584,
+          "shut"
+        ],
+        [
+          493.97100830078125,
+          "open"
+        ]
+      ]
+    },
+    "PF1L": {
+      "T0_wall_K": 122.22699737548828,
+      "T_end_wall_K": 80.77362823486328,
+      "wall_settled_le_80K_s": null,
+      "wall_settled_le_81K_s": 1615.3499755859375,
+      "T_gas_out_end_K": 80.69878387451172,
+      "T_gas_out_peak_K": 125.03176879882812,
+      "isolation_events": []
+    },
+    "PF2U": {
+      "T0_wall_K": 78.48500061035156,
+      "T_end_wall_K": 80.92884063720703,
+      "wall_settled_le_80K_s": null,
+      "wall_settled_le_81K_s": 1727.8800048828125,
+      "T_gas_out_end_K": 80.90606689453125,
+      "T_gas_out_peak_K": 115.96371459960938,
+      "isolation_events": [
+        [
+          0.16805163025856018,
+          "shut"
+        ],
+        [
+          5.162146091461182,
+          "open"
+        ],
+        [
+          7.08146333694458,
+          "shut"
+        ],
+        [
+          581.8281860351562,
+          "open"
+        ]
+      ]
+    },
+    "PF2L": {
+      "T0_wall_K": 82.16500091552734,
+      "T_end_wall_K": 80.966552734375,
+      "wall_settled_le_80K_s": null,
+      "wall_settled_le_81K_s": 1785.9599609375,
+      "T_gas_out_end_K": 80.91880798339844,
+      "T_gas_out_peak_K": 115.96371459960938,
+      "isolation_events": [
+        [
+          0.2062212973833084,
+          "shut"
+        ],
+        [
+          5.162146091461182,
+          "open"
+        ],
+        [
+          7.2368268966674805,
+          "shut"
+        ],
+        [
+          510.3305969238281,
+          "open"
+        ]
+      ]
+    },
+    "PF3U": {
+      "T0_wall_K": 77.9010009765625,
+      "T_end_wall_K": 80.86241149902344,
+      "wall_settled_le_80K_s": null,
+      "wall_settled_le_81K_s": 1484.6700439453125,
+      "T_gas_out_end_K": 80.85564422607422,
+      "T_gas_out_peak_K": 126.26016998291016,
+      "isolation_events": [
+        [
+          0.16390463709831238,
+          "shut"
+        ],
+        [
+          5.162146091461182,
+          "open"
+        ],
+        [
+          7.151066303253174,
+          "shut"
+        ],
+        [
+          520.0859375,
+          "open"
+        ],
+        [
+          520.1524658203125,
+          "shut"
+        ],
+        [
+          581.8281860351562,
+          "open"
+        ]
+      ]
+    },
+    "PF3L": {
+      "T0_wall_K": 126.33100128173828,
+      "T_end_wall_K": 81.73809051513672,
+      "wall_settled_le_80K_s": null,
+      "wall_settled_le_81K_s": null,
+      "T_gas_out_end_K": 81.41179656982422,
+      "T_gas_out_peak_K": 127.62054443359375,
+      "isolation_events": []
+    },
+    "PF4U": {
+      "T0_wall_K": 80.08599853515625,
+      "T_end_wall_K": 80.75718688964844,
+      "wall_settled_le_80K_s": null,
+      "wall_settled_le_81K_s": 1506.449951171875,
+      "T_gas_out_end_K": 80.73070526123047,
+      "T_gas_out_peak_K": 126.357177734375,
+      "isolation_events": [
+        [
+          0.18172360956668854,
+          "shut"
+        ],
+        [
+          5.162146091461182,
+          "open"
+        ],
+        [
+          6.855319976806641,
+          "shut"
+        ],
+        [
+          520.8240356445312,
+          "open"
+        ]
+      ]
+    },
+    "PF4L": {
+      "T0_wall_K": 78.55799865722656,
+      "T_end_wall_K": 80.7822036743164,
+      "wall_settled_le_80K_s": null,
+      "wall_settled_le_81K_s": 1412.0699462890625,
+      "T_gas_out_end_K": 80.75243377685547,
+      "T_gas_out_peak_K": 126.357177734375,
+      "isolation_events": [
+        [
+          0.16771051287651062,
+          "shut"
+        ],
+        [
+          5.162146091461182,
+          "open"
+        ],
+        [
+          6.775818824768066,
+          "shut"
+        ],
+        [
+          580.1542358398438,
+          "open"
+        ]
+      ]
+    }
+  },
+  "slowest_wall_settled_le_80K_s": null,
+  "slowest_wall_settled_le_81K_s": null,
+  "T_wall_hot_peak_K": 126.34273529052734,
+  "T_wall_hot_end_K": 81.73809051513672,
+  "T_gas_out_max_K": {
+    "start": 80.0,
+    "peak": 127.62054443359375,
+    "end": 81.41179656982422
+  },
+  "supply_T_K": {
+    "start": 120.0,
+    "min": 78.15078735351562,
+    "max": 127.97358703613281,
+    "end": 80.58647918701172
+  },
+  "coil_to_coil_spread_wall_K_max": 48.43415069580078,
+  "hot_wall_minus_supply_K_max": 39.70362854003906,
+  "m_flow_kg_s": {
+    "max": 0.7409990429878235,
+    "end": 0.7409990429878235
+  },
+  "P_shaft_kW": {
+    "start": 31.6155859375,
+    "peak": 56.35216796875,
+    "end": 40.0008984375
+  },
+  "circulator_energy_kWh": 16.475655314517457,
+  "p_discharge_bar": {
+    "min": 34.0,
+    "max": 38.19406,
+    "end": 36.5
+  }
+}
