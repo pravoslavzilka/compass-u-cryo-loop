@@ -15,5 +15,18 @@ dymosim*
 /work/
 *.bak
 
-# Python virtual environment (Test/ fmpy smoke-test harness)
-dymola-thermal-systems/Test/env/
+# Per-circuit run output written by auto_translate_log.mos inside the VM
+# (logs, status, timing, generated C, FMU export). Local only.
+**/debugging/
+
+# Exported FMUs and their unpacked output: they bundle the proprietary
+# TSMedia runtime DLL and must not be redistributed.
+*.fmu
+~FMUOutput/
+*.dll
+
+# Python
+__pycache__/
+*.npy
+env/
+.venv/

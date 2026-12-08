@@ -1,7 +1,7 @@
 # Migration notes: OpenModelica prototype → Dymola (TIL/TSMedia) rebuild
 
 Troubleshooting log for the COMPASS-U cryo helium loop model as it's rebuilt
-from the hand-derived causal prototype (`prototype-openmodelica/`) into the
+from the hand-derived causal prototype (`archive/prototype-openmodelica/`) into the
 full Dymola Thermal Systems model (`dymola-thermal-systems/`).
 
 Purpose: record non-obvious issues and their root causes so the next person
@@ -688,7 +688,7 @@ package-structured model (`CoilLoopCompassU/`, directory-based, opened via
 its root `package.mo`) land in **the package's root folder**
 (`CoilLoopCompassU/dslog.txt`), not in wherever `resultFile`/`logFile` in
 the `.mos` script point (`PF/debugging/`) — different from the flat
-single-file `Test/CoilLoopThermalSystems.mo` case where they landed
+single-file `Test/CoilLoopThermalSystems.mo` case (now `archive/dymola-phase1-single-coil/`) where they landed
 alongside the model. Worth checking both locations. To actually confirm
 the branch-split hypothesis (rather than guess), the host-side result
 `.mat` was read directly: `pip install scipy numpy` on the host (has

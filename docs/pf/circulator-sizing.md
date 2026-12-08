@@ -371,8 +371,8 @@ the circulator parameters" — describes exactly this mechanism.
 
 ## 12. Reproducibility (Step 5)
 
-`pf_circulator_sizing.py`, in this same folder
-(`docs/pf/pf_circulator_sizing.py`), reproduces every number in
+`pf_circulator_sizing.py`, in the repo's `scripts/` folder
+(`scripts/pf_circulator_sizing.py`), reproduces every number in
 §3–§5, §7 and §9 of this document from a `result.mat` path: `fan2ndOrder`'s
 compiled parameters, the hot-start/cold-end operating table, the
 cooldown-vs-requirement check, the CoolProp-corrected true suction
@@ -382,13 +382,11 @@ condition, the tip-speed/diameter buildability check, and the cold-end
 against this document to see what moved:
 
 ```
-python docs/pf/pf_circulator_sizing.py \
+python scripts/pf_circulator_sizing.py \
     dymola-thermal-systems/CoilLoopCompassU/PF/debugging/result.mat
 ```
 
 Requires `numpy`, `DyMat`, `CoolProp` (`pip install numpy DyMat CoolProp`).
-It intentionally lives next to this document rather than inside
-`CoilLoopCompassU/PF/` or `PF/debugging/` — it's a sizing-verification
-tool for this write-up, not part of the Dymola model or its automation
-scripts, and keeping it here avoids mixing analysis scripts into the
-model/debugging-artifact folders.
+It is an analysis tool for this write-up, not part of the Dymola model or
+its automation scripts, so it lives in `scripts/` rather than in
+`CoilLoopCompassU/PF/`.
