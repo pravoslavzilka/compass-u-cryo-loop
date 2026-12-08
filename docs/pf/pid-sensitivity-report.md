@@ -91,4 +91,4 @@ A roughly 40% change in `k`/`Ti` and a factor-of-4 change in `overCoolStabilizeD
 
 ---
 
-*Prepared from a Claude Code investigation session analyzing saved Dymola results (`data/PF/overCoolStabilize delay/result_ideal-run-PID.mat`, `result_not-ideal-run-PID.mat`) and `debugging/dslog.txt`/`dsin.txt` from the CoilLoopCompassU PFCircuit model. All temperature/pressure/flow figures above are pulled directly from those result files, not estimated.*
+*Prepared from a Claude Code investigation session analyzing saved Dymola results (`data/PF/overCoolStabilize_delay/result_ideal-run-PID.mat`, `result_not-ideal-run-PID.mat`) and `debugging/dslog.txt`/`dsin.txt` from the CoilLoopCompassU PFCircuit model. All temperature/pressure/flow figures above are pulled directly from those result files, not estimated.*

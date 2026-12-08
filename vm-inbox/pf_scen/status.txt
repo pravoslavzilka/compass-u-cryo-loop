@@ -1,3 +1,0 @@
-RUNNING: load + translate
-RUNNING: simulate 1815 s
-OK: simulated 1815 s

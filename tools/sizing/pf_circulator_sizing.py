@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Reproduce the numbers in circulator-sizing.md (this same folder) from a
+Reproduce the numbers in docs/pf/circulator-sizing.md from a
 PFCircuit result.mat: fan2ndOrder's actual compiled parameters, the
 hot-start/cold-end operating table, the true (CoolProp-corrected) suction
 temperature and density, the impeller tip-speed/diameter buildability
@@ -15,7 +15,7 @@ Requirements: numpy, DyMat, CoolProp
     pip install numpy DyMat CoolProp
 
 Usage:
-    python pf_circulator_sizing.py [path/to/result.mat]
+    python tools/sizing/pf_circulator_sizing.py [path/to/result.mat]
 
 Default path (relative to the repo root) is
     dymola-thermal-systems/CoilLoopCompassU/PF/debugging/result.mat
