@@ -30,3 +30,6 @@ __pycache__/
 *.npy
 env/
 .venv/
+
+# VM watcher mailbox (run requests, per-run logs). Local only.
+vm-inbox/

@@ -1,6 +1,6 @@
 // ============================================================
 // Dymola script: archive the current run's result.mat (+ log +
-// full parameter dump) into dymola-thermal-systems/data/TF/<folder>/,
+// full parameter dump) into data/TF/<folder>/,
 // under a name you choose, so runs survive the next simulate
 // overwriting TF/debugging/result.mat -- and can be diffed/plotted
 // outside Dymola later.
@@ -28,7 +28,7 @@ saveName   := "firstRun";
 // --- 2. Paths ----------------------------------------------------------
 packagePath := "Z:/compass-u-cryo-loop/dymola-thermal-systems/CoilLoopCompassU";
 debugPath   := packagePath + "/TF/debugging";
-dataRoot    := "Z:/compass-u-cryo-loop/dymola-thermal-systems/data/TF";
+dataRoot    := "Z:/compass-u-cryo-loop/data/TF";
 saveDir     := dataRoot + "/" + saveFolder;
 
 resultSrc := debugPath + "/result.mat";

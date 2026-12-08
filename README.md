@@ -10,7 +10,7 @@ after a plasma shot. A separate loop is modelled for each coil system:
 | **PF**: poloidal field | 8 coil assemblies (PF1U … PF4L) | 160 K → 80 K | [`PF/PFCircuit.mo`](dymola-thermal-systems/CoilLoopCompassU/PF/PFCircuit.mo) |
 | **TF**: toroidal field + support structure | core/lower and upper-limb coil busses (224 channels) + structure | 137 K → 80 K | [`TF/TFCircuit.mo`](dymola-thermal-systems/CoilLoopCompassU/TF/TFCircuit.mo) |
 
-Each loop contains a fixed-speed circulator with a bypass, a heater and a
+Each loop contains a circulator with a bypass (RV01), a heater and a
 LIN evaporator that set the supply temperature, parallel coil branches
 with per-coil isolation valves, and RV07/RV08 pressure control. The
 controllers enforce the requirements of the ATEKO cryogenic-system study
@@ -20,21 +20,33 @@ limits.
 
 ## Status
 
-All three circuits are built and have been simulated. CS is the most
-recent (PR #24). Open problems, including unvalidated options, are tracked in
-[`docs/to-fix.md`](docs/to-fix.md); every circuit's `control-logic.md` lists
-which algorithms are on by default.
+All three circuits are built and simulated. CS and PF have been run
+through the full set of operating scenarios (`data/*/working_scenarios/`),
+and the CS paper runs are written up in
+[`docs/cs/paper-runs-report/report.md`](docs/cs/paper-runs-report/report.md).
+Open problems are tracked in [`docs/to-fix.md`](docs/to-fix.md). Each
+circuit's `control-logic.md` lists which algorithms are on by default.
 
 ## Where to start
 
 1. **[`docs/README.md`](docs/README.md)**: documentation index with an
    overview matrix of every control algorithm in each circuit.
-2. **`docs/{cs,pf,tf}/control-logic.md`**: how each loop is controlled
+2. **`docs/{cs,pf,tf}/requirements.md`**: what each loop must achieve,
+   traced to the ATEKO study and the thesis.
+3. **`docs/{cs,pf,tf}/control-logic.md`**: how each loop is controlled
    and which requirement each algorithm meets.
-3. **`docs/{cs,pf,tf}/circulator-sizing.md`**: design basis. Every number
-   is tagged [FROM SOURCE], [CALCULATED] or [ASSUMED].
-4. **[`docs/migration-notes.md`](docs/migration-notes.md)**: troubleshooting
-   log of non-obvious modelling bugs and their root causes.
+4. **[`docs/reading-simulations.md`](docs/reading-simulations.md)**: how
+   to read a run, and the checks to make after every run.
+5. **Results:** [`docs/cs/paper-runs-report/report.md`](docs/cs/paper-runs-report/report.md)
+   and [`docs/pf/power_limit_comparison_all.md`](docs/pf/power_limit_comparison_all.md).
+   [`data/README.md`](data/README.md) lists all saved runs.
+
+For background: `docs/{cs,pf,tf}/circulator-sizing.md` (design basis,
+every number tagged [FROM SOURCE], [CALCULATED] or [ASSUMED]),
+[`docs/plant-design-requests.md`](docs/plant-design-requests.md) (what the
+controls need from the real plant design), and
+[`docs/migration-notes.md`](docs/migration-notes.md) (troubleshooting log
+of non-obvious modelling bugs).
 
 ## Repository layout
 
@@ -48,11 +60,11 @@ dymola-thermal-systems/
                             auto_translate_log.mos  translate + simulate + log script
                             save_run.mos         copy a finished run into data/
     Common/               temperature-dependent material models (Cu OFHC, SS304, SS316LN)
-  data/PF/                saved parameter sets (dsin) and solver logs (dslog) of
-                          the PF runs that the investigation reports cite
   CLAUDE_en.md            working notes for the AI-assisted workflow (see below)
-docs/                     design basis, control logic, open problems, troubleshooting log
-scripts/                  Python post-processing of Dymola result files
+docs/                     requirements, control logic, design basis, reports, open problems
+  presentation/           figures and research summary, with the scripts that make them
+data/                     saved runs: settings, summaries, plots (see data/README.md)
+tools/                    VM run automation, scenario drivers, post-processing (see tools/README.md)
 archive/                  superseded early prototypes, kept for reference only
 ```
 
@@ -73,15 +85,20 @@ path `Z:/compass-u-cryo-loop/...` (the shared-folder mount in the
 simulation VM). Change `packagePath` at the top of a script if your
 checkout is somewhere else.
 
-Results (`result.mat`) are not committed. To post-process a run, see
-[`scripts/`](scripts/README.md).
+To run many scenarios in a row without sitting in the VM, start
+`tools/vm/vm_watcher.ps1` inside the VM and drive it from the host with
+`tools/scenarios/run_*_scenarios.py` (see [`tools/README.md`](tools/README.md)).
+
+Results (`*.mat`) are not committed; `data/` keeps each run's settings,
+summary and plots.
 
 ## Development workflow
 
 Dymola runs in a network-isolated VM, and the repository is shared with
 the host through a VirtualBox shared folder. Model edits are made on the
 host (partly with Claude Code), and translation and simulation happen in
-the VM. Each run writes its logs back through the shared folder.
+the VM: started by hand or through the `vm_watcher.ps1` request queue.
+Each run writes its logs back through the shared folder.
 [`dymola-thermal-systems/CLAUDE_en.md`](dymola-thermal-systems/CLAUDE_en.md)
 describes this cycle and collects the modelling lessons learned across
 the three circuits.

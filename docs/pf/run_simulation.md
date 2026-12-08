@@ -257,6 +257,6 @@ is expected to violate the first-contact criteria for a few seconds (§Run_1).
 One folder per run, `data/PF/paper/Run_N/`: result `.mat` (renamed, not
 `result.mat`), `dslog.txt`, `dsin.txt`, and `run.md` with git commit hash,
 changed settings, the resolved switches confirmed from `dsin.txt`, and date.
-`PF/save_run.mos` archives the result under `dymola-thermal-systems/data/PF/`;
-copy the files into `data/PF/paper/Run_N/` afterwards. Save before the next
+`PF/save_run.mos` archives the result under `data/PF/<folder>/`
+(set `saveFolder` to `paper/Run_N`), or copy the files into `data/PF/paper/Run_N/` afterwards. Save before the next
 translate, which overwrites `PF/debugging/result.mat`.

@@ -1,6 +1,6 @@
 // ============================================================
 // Dymola script: archive the current run's result.mat (+ log +
-// full parameter dump) into dymola-thermal-systems/data/PF/<folder>/,
+// full parameter dump) into data/PF/<folder>/,
 // under a name you choose, so runs survive the next simulate
 // overwriting PF/debugging/result.mat -- and can be diffed/plotted
 // outside Dymola later.
@@ -18,7 +18,7 @@
 
 // --- 1. SETTINGS (edit these before every save) ----------------------
 // saveFolder: category/experiment subfolder under data/PF/, e.g.
-//             "overCoolStabilize delay" (created if it doesn't exist yet)
+//             "overCoolStabilize_delay" (created if it doesn't exist yet)
 // saveName:   this specific run's label, e.g. "k0.12_Ti10_2026-07-29_1430"
 //             -- include your own date/time if you want one, see note
 //             above on why this script doesn't auto-generate one.
@@ -28,7 +28,7 @@ saveName   := "optimizationOn";
 // --- 2. Paths ----------------------------------------------------------
 packagePath := "Z:/compass-u-cryo-loop/dymola-thermal-systems/CoilLoopCompassU";
 debugPath   := packagePath + "/PF/debugging";
-dataRoot    := "Z:/compass-u-cryo-loop/dymola-thermal-systems/data/PF";
+dataRoot    := "Z:/compass-u-cryo-loop/data/PF";
 saveDir     := dataRoot + "/" + saveFolder;
 
 resultSrc := debugPath + "/result.mat";

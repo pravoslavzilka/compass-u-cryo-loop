@@ -15,7 +15,7 @@ Requirements: numpy, DyMat, CoolProp
     pip install numpy DyMat CoolProp
 
 Usage:
-    python scripts/pf_circulator_sizing.py [path/to/result.mat]
+    python tools/sizing/pf_circulator_sizing.py [path/to/result.mat]
 
 Default path (relative to the repo root) is
     dymola-thermal-systems/CoilLoopCompassU/PF/debugging/result.mat

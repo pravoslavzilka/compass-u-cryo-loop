@@ -275,6 +275,6 @@ One folder per run, `data/TF/paper/Run_N/`: result `.mat` (renamed, not
 changed settings, the resolved switches confirmed from `dsin.txt`
 (`shutWhenCold_TF`, `connectStructure`, `KvUpperLimb`, `enableCoilIsolation`,
 `enablePressureControl`) and date. `TF/save_run.mos` archives the result under
-`dymola-thermal-systems/data/TF/`; copy the files into `data/TF/paper/Run_N/`
+`data/TF/<folder>/` (set `saveFolder` to `paper/Run_N`), or copy the files into `data/TF/paper/Run_N/`
 afterwards. Save before the next translate, which overwrites
 `TF/debugging/result.mat`.
