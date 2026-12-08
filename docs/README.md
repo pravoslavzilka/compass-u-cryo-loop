@@ -4,6 +4,7 @@
 
 | Path | Content |
 |---|---|
+| `docs/{cs,pf,tf}/README.md` | **Start here for a circuit:** what is modelled, key decisions, simulation results summary, open items, and links to every document for that circuit. The repo's top-level `README.md` has the cross-circuit findings. |
 | `docs/control-common.md` | Control algorithms shared by more than one circuit, each with a stable ID (`C-…`), plus shared robustness measures (`R-…`). Definitions only: what the algorithm does, its parameters, its variants. |
 | `docs/cs/requirements.md` | CS requirements, conditions and limits extracted from the ATEKO study and the thesis, each with section and page; discrepancies between the sources; which model parameters trace to them. Start here for "where does this number come from". |
 | `docs/pf/requirements.md` | Same for PF: eight assemblies, 137 K vs 160 K start, 0.23 kg/s and 47.9 kW derived from the coil energies, PF3U-vs-PF4 worst case, pressure-drop and power gaps. |
