@@ -41,6 +41,7 @@ structure.
 | [FIX-26](#fix-26) | PF | Power-cap PI integrates while its gate is shut | P3 | open |
 | [FIX-27](#fix-27) | CS | Recoverable Newton-solver failure at T~4.85s, every run since commit 13c9717 | P2 | open |
 | [FIX-28](#fix-28) | CS, TF | Setpoint and release-all still read the wall temperature, which the plant can't measure (CS-PREP no longer does) | P2 | open, decision |
+| [FIX-29](#fix-29) | PF, CS | ID `C-SPEED-b` names two different algorithms; PF's speed power limit is not in `control-common.md` | P3 | open |
 
 ---
 
@@ -424,6 +425,23 @@ the gate opens. Off by default, and in the 2026-09-02 baseline `P_shaft`
 crossed the old 40 kW limit only at ~127 K, so not seen yet.
 **Fix:** hold or re-initialise the integrator while gated, or move to
 the common power mode with a flow floor.
+
+<a id="fix-29"></a>
+### FIX-29 — `C-SPEED-b` used for two algorithms (P3)
+
+**Where:** `PFCircuit.mo` (`enableSpeedPowerLimit`, `PID_speedPower`,
+`speedTrimFilter`), [control-common.md C-SPEED](control-common.md#c-speed).
+**Problem:** `control-common.md` defines C-SPEED-b as CS's soft start
+(`firstOrderSpeed`). The PF speed-based power limit added on 2026-11-18
+(a PI on `P_shaft` that trims the circulator speed, same 140 K trigger as
+PF_RV01's power cap, off by default) is tagged `[C-SPEED-b]` in the code
+and in the power-limit comparison, but has no entry in `control-common.md`
+or in `pf/control-logic.md`. The PF working scenarios show it is the better
+power limiter (no cooldown loss, versus 6–8 min for the RV01 valve:
+[pf/power_limit_comparison_all.md](pf/power_limit_comparison_all.md)).
+**Fix:** give the speed power limit its own variant, for example
+C-SPEED-c, document it in `control-common.md` and `pf/control-logic.md`,
+and retag the PF code. IDs are never reused (README rule).
 
 ---
 
